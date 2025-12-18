@@ -64,6 +64,7 @@
         ],
         "options": {
           "buildTarget": "@nest-microservice-series-nx-kafka/order-microservice:build",
+          "watch": true,
           "runBuildTargetDependencies": false
         },
         "configurations": {
