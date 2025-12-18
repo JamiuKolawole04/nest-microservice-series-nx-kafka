@@ -1,10 +1,14 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, Inject } from '@nestjs/common';
+import { ClientKafka, MessagePattern, Payload } from '@nestjs/microservices';
+
 import { AppService } from './app.service';
-import { MessagePattern, Payload } from '@nestjs/microservices';
 
 @Controller()
 export class AppController {
-  constructor(private readonly appService: AppService) {}
+  constructor(
+    private readonly appService: AppService,
+    @Inject('KAFKA_SERVICE') private readonly kafkaClient: ClientKafka,
+  ) {}
 
   @Get()
   getData() {
@@ -14,5 +18,9 @@ export class AppController {
   @MessagePattern('order-created')
   handleOrderCreated(@Payload() order: any) {
     console.log('[Order-service]: Received new order:', order);
+
+    console.log('Simulate processing the order');
+
+    this.kafkaClient.emit('process-payment', order);
   }
 }
